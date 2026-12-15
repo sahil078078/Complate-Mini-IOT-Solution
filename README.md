@@ -30,15 +30,15 @@ Is terminal ko khula rakhein. PC ke browser mein `http://localhost:3000/api/heal
 ## 2. PC ka IPv4 mobile par use karein
 
 1. PC aur phone ko ek hi LAN par rakhein. PC Ethernet par bhi ho sakta hai agar phone ka Wi-Fi usi router se juda hai.
-2. PC par doosre PowerShell mein `ipconfig` chalayein. Active **Wireless LAN adapter Wi-Fi** ya **Ethernet adapter** ke neeche **IPv4 Address** dekhein. *Default Gateway* router ka address hai. Neeche `192.168.1.42` sirf example hai.
+2. PC par doosre PowerShell mein `ipconfig` chalayein. Active **Wireless LAN adapter Wi-Fi** ya **Ethernet adapter** ke neeche **IPv4 Address** dekhein. _Default Gateway_ router ka address hai. Neeche `192.168.1.42` sirf example hai.
 3. **Phone ke browser** mein `http://192.168.1.42:3000/api/health` kholein, apna PC IPv4 lagakar. Yahan bhi `healthy` milne par phone se backend tak connection confirm hai.
 4. NEXHOME mein **Settings** kholein. Backend URL mein `http://192.168.1.42:3000` aur **Admin API Key (X-Admin-Key)** mein backend ki `ADMIN_API_KEY` daalein. **Save** dabayein. **Test Connection** se health dobara check kar sakte hain. Phir **Devices** kholein. Naye backend par empty list bhi valid result hai. `401` aaye to key milayein.
 
-| Jagah | Example address |
-| --- | --- |
-| PC browser mein health check | `http://localhost:3000/api/health` |
-| Phone browser mein health check | `http://192.168.1.42:3000/api/health` |
-| Flutter Settings aur ESP32 ka `BACKEND_URL` | `http://192.168.1.42:3000` |
+| Jagah                                       | Example address                       |
+| ------------------------------------------- | ------------------------------------- |
+| PC browser mein health check                | `http://localhost:3000/api/health`    |
+| Phone browser mein health check             | `http://192.168.1.42:3000/api/health` |
+| Flutter Settings aur ESP32 ka `BACKEND_URL` | `http://192.168.1.42:3000`            |
 
 App aur sketch khud `/api/...` jodte hain. Dono ko sirf scheme, PC ka IPv4 aur port dein. Phone par `localhost` phone ko point karta hai. Agar port badla hai to sabhi URLs mein wahi port use karein.
 
@@ -53,20 +53,20 @@ Android phone ke liye workspace mein [app-release.apk](UserDoc/app-release.apk) 
 
 ## API aur source code
 
-| Component | Kahan se shuru karein |
-| --- | --- |
-| Backend | [API reference, authentication aur PowerShell examples](esp32-iot-backend/README.md) |
-| Flutter | [Mobile setup, screens aur code structure](Flutter_App_IOT_ESP32/README.md) |
-| ESP32 | [Board, pins, sketch configuration aur timing](esp_32/README.md) |
-| Postman | [Import karne ke liye API collection](esp32-iot-backend/examples/ESP32-IoT-Backend.postman_collection.json) |
+| Component | Kahan se shuru karein                                                                                       |
+| --------- | ----------------------------------------------------------------------------------------------------------- |
+| Backend   | [API reference, authentication aur PowerShell examples](esp32-iot-backend/README.md)                        |
+| Flutter   | [Mobile setup, screens aur code structure](Flutter_App_IOT_ESP32/README.md)                                 |
+| ESP32     | [Board, pins, sketch configuration aur timing](esp_32/README.md)                                            |
+| Postman   | [Import karne ke liye API collection](esp32-iot-backend/examples/ESP32-IoT-Backend.postman_collection.json) |
 
 ## Agar connection ya readings na aayein
 
-| Kya dikh raha hai | Kya check karein |
-| --- | --- |
-| PC par bhi health URL fail | Server terminal mein startup error aur port dekhein. `.env` file ka naam check karein, khaaskar Windows par `.env.txt`. |
-| PC healthy, phone par timeout | Active adapter ka IPv4 aur port dobara dekhein. Phone ko LAN wale Wi-Fi par rakhein. Guest Wi-Fi/client isolation local devices ko alag kar sakta hai. Trusted Private network par Windows Firewall mein Node.js ko allow karein. |
-| Phone browser healthy, app mein error | Settings mein base URL se `/api/health` ya `/api` hatayein. Protected requests par `401` ke liye Admin API Key check karein. |
-| App connected, board offline | Serial Monitor mein Wi-Fi, backend URL aur heartbeat dekhein. Device request par `404` ho to registration/ID aur `401` ho to usi ID ka token check karein. |
-| Board online, lekin reading ya switch purana dikh raha hai | Heartbeat har 5 s aur telemetry har 60 s hai. Serial Monitor mein `Telemetry uploaded` ya `Telemetry skipped: invalid sensors` dekhein. ACK aur reported output alag updates hain. |
-| Router restart ke baad connection band | `ipconfig` dobara chalayein. PC ka IP badla ho to app Settings aur sketch update karke board re-upload karein. Router mein PC ke liye DHCP reservation address stable rakhta hai. |
+| Kya dikh raha hai                                          | Kya check karein                                                                                                                                                                                                                  |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PC par bhi health URL fail                                 | Server terminal mein startup error aur port dekhein. `.env` file ka naam check karein, khaaskar Windows par `.env.txt`.                                                                                                           |
+| PC healthy, phone par timeout                              | Active adapter ka IPv4 aur port dobara dekhein. Phone ko LAN wale Wi-Fi par rakhein. Guest Wi-Fi/client isolation local devices ko alag kar sakta hai. Trusted Private network par Windows Firewall mein Node.js ko allow karein. |
+| Phone browser healthy, app mein error                      | Settings mein base URL se `/api/health` ya `/api` hatayein. Protected requests par `401` ke liye Admin API Key check karein.                                                                                                      |
+| App connected, board offline                               | Serial Monitor mein Wi-Fi, backend URL aur heartbeat dekhein. Device request par `404` ho to registration/ID aur `401` ho to usi ID ka token check karein.                                                                        |
+| Board online, lekin reading ya switch purana dikh raha hai | Heartbeat har 5 s aur telemetry har 60 s hai. Serial Monitor mein `Telemetry uploaded` ya `Telemetry skipped: invalid sensors` dekhein. ACK aur reported output alag updates hain.                                                |
+| Router restart ke baad connection band                     | `ipconfig` dobara chalayein. PC ka IP badla ho to app Settings aur sketch update karke board re-upload karein. Router mein PC ke liye DHCP reservation address stable rakhta hai.                                                 |

@@ -28,11 +28,11 @@ flutter run -d YOUR_DEVICE_ID
 
 ## App code mein badlav
 
-| Kaam | Source |
-| --- | --- |
-| Screen ya UI behavior | [lib/modules](lib/modules) mein screen aur uska GetX controller |
-| Navigation aur shared backend configuration | [lib/app](lib/app) mein routes, bindings aur controllers |
-| API method, path ya response mapping | [API provider](lib/data/providers/iot_api_provider.dart), [repository](lib/data/repositories/iot_repository.dart) aur [models](lib/data/models) |
-| URL, credentials aur headers | [Settings storage](lib/core/storage/settings_storage.dart) aur [network client](lib/core/network/dio_client.dart) |
+| Kaam                                        | Source                                                                                                                                          |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Screen ya UI behavior                       | [lib/modules](lib/modules) mein screen aur uska GetX controller                                                                                 |
+| Navigation aur shared backend configuration | [lib/app](lib/app) mein routes, bindings aur controllers                                                                                        |
+| API method, path ya response mapping        | [API provider](lib/data/providers/iot_api_provider.dart), [repository](lib/data/repositories/iot_repository.dart) aur [models](lib/data/models) |
+| URL, credentials aur headers                | [Settings storage](lib/core/storage/settings_storage.dart) aur [network client](lib/core/network/dio_client.dart)                               |
 
 Naya backend call add karte waqt [API contract](../esp32-iot-backend/README.md) ka method, header aur response shape milayein. Phone ka saved URL Settings se change hota hai. App ko rebuild karne ki zarurat sirf code/asset changes par hai. App folder se `flutter analyze` aur `flutter test` chalayein.

@@ -13,9 +13,25 @@ function listDeviceStatuses() {
   return store.listDevices();
 }
 
+function listAdminDevices() {
+  return store.listAdminDevices();
+}
+
+function updateDevice(deviceId, updates) {
+  const device = store.updateDevice(deviceId, updates);
+  return store.adminDevice(device);
+}
+
+function deleteDevice(deviceId) {
+  return store.deleteDevice(deviceId);
+}
+
 function markSeen(device) {
   device.lastSeenAt = new Date().toISOString();
   device.connected = true;
 }
 
-module.exports = { registerDevice, getDeviceStatus, listDeviceStatuses, markSeen };
+module.exports = {
+  registerDevice, getDeviceStatus, listDeviceStatuses, listAdminDevices,
+  updateDevice, deleteDevice, markSeen
+};

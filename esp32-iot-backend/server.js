@@ -18,7 +18,7 @@ app.use(express.json({ limit: config.maxJsonBody }));
 app.use((req, res, next) => {
   res.header("Access-Control-Allow-Origin", "*");
   res.header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Admin-Key");
-  res.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.header("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS");
   if (req.method === "OPTIONS") return res.sendStatus(204);
   next();
 });
@@ -43,6 +43,9 @@ app.get("/docs", (_req, res) => {
     "Device: Authorization: Bearer <device-token>\n\n" +
     "POST /api/devices                 Register device (admin)\n" +
     "GET  /api/devices                 List devices (admin)\n" +
+    "GET  /api/devices/registry        List registered device IDs, details and tokens (admin)\n" +
+    "PATCH /api/devices/:deviceId      Update device name/location (admin)\n" +
+    "DELETE /api/devices/:deviceId     Delete device and related data (admin)\n" +
     "GET  /api/devices/:deviceId       Device status (admin)\n" +
     "POST /api/devices/:deviceId/commands  Queue LED/FAN command (admin)\n" +
     "POST /api/devices/:deviceId/telemetry  Upload sensor/output state (device)\n" +

@@ -43,9 +43,18 @@ function saveRegistry() {
   fs.writeFileSync(registryFile, JSON.stringify(registry, null, 2), "utf8");
 }
 
+function generateDeviceId() {
+  let deviceId;
+  do {
+    deviceId = `ESP32-${crypto.randomBytes(6).toString("hex").toUpperCase()}`;
+  } while (devices.has(deviceId));
+  return deviceId;
+}
+
 loadRegistry();
 
 function createDevice({ deviceId, name, location = "", token }) {
+  deviceId = deviceId || generateDeviceId();
   if (devices.has(deviceId)) {
     const error = new Error(`Device '${deviceId}' already exists`);
     error.status = 409;
@@ -82,6 +91,54 @@ function publicDevice(device) {
 
 function getDevice(deviceId) { return devices.get(deviceId) || null; }
 function listDevices() { return [...devices.values()].map(publicDevice); }
+
+function adminDevice(device) {
+  if (!device) return null;
+  return {
+    deviceId: device.deviceId,
+    name: device.name,
+    location: device.location,
+    token: device.token,
+    createdAt: device.createdAt
+  };
+}
+
+function listAdminDevices() { return [...devices.values()].map(adminDevice); }
+
+function updateDevice(deviceId, updates) {
+  const device = getDevice(deviceId);
+  if (!device) return null;
+
+  const previous = { name: device.name, location: device.location };
+  if (Object.hasOwn(updates, "name")) device.name = updates.name;
+  if (Object.hasOwn(updates, "location")) device.location = updates.location;
+
+  try {
+    saveRegistry();
+  } catch (error) {
+    Object.assign(device, previous);
+    throw error;
+  }
+  return device;
+}
+
+function deleteDevice(deviceId) {
+  const device = getDevice(deviceId);
+  if (!device) return false;
+
+  devices.delete(deviceId);
+  try {
+    saveRegistry();
+  } catch (error) {
+    devices.set(deviceId, device);
+    throw error;
+  }
+
+  for (const [commandId, command] of commands) {
+    if (command.deviceId === deviceId) commands.delete(commandId);
+  }
+  return true;
+}
 
 function enqueueCommand(deviceId, device, state, ttlSeconds) {
   const commandId = crypto.randomUUID();
@@ -128,5 +185,6 @@ function expireCommands() {
 
 module.exports = {
   devices, commands, createDevice, publicDevice, getDevice, listDevices,
+  adminDevice, listAdminDevices, updateDevice, deleteDevice,
   enqueueCommand, getPendingCommands, acknowledgeCommand, expireCommands
 };

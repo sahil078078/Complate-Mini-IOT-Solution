@@ -41,8 +41,8 @@ const char* WIFI_PASSWORD = "mtl$9812";
 const char* BACKEND_URL = "http://192.168.29.214:3000"; // ipconfig
 
 // Device registration -> each rooms has its own esp32 and esp32 deviceId 
-const char* DEVICE_ID = "ESP32-Main-Hall";
-const char* DEVICE_TOKEN = "a39010c54ace770a55bfb08fd12f431fc749c08dc92843641194cce5905e1984";
+const char* DEVICE_ID = "ESP32-724FE3D72D98";
+const char* DEVICE_TOKEN = "b489bea72ddeb3adc21121ee533fda6a225fdb862a6c0ed476ab0d4217efe603";
 
 // =================================================
 // GPIO CONFIGURATION

@@ -1,16 +1,9 @@
 [
   {
-    "deviceId": "ESP32-001",
-    "name": "Bedroom Controller",
-    "location": "Bedroom",
-    "token": "00d541a27734e0b46a269de474d720d3a72fa583c509e287ee5805e0a9f9be6a",
-    "createdAt": "2026-12-12T11:31:46.809Z"
-  },
-  {
-    "deviceId": "ESP32-Main-Hall",
-    "name": "Main Hall Controller",
-    "location": "Hall room",
-    "token": "a39010c54ace770a55bfb08fd12f431fc749c08dc92843641194cce5905e1984",
-    "createdAt": "2026-12-12T12:05:38.304Z"
+    "deviceId": "ESP32-724FE3D72D98",
+    "name": "MainHall",
+    "location": "Hall",
+    "token": "b489bea72ddeb3adc21121ee533fda6a225fdb862a6c0ed476ab0d4217efe603",
+    "createdAt": "2026-12-15T08:41:31.296Z"
   }
 ]

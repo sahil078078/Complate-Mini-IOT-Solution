@@ -13,7 +13,7 @@ npm.cmd ci
 notepad .env
 ```
 
-`.env` isi folder mein save karein. Agar file pehle se hai, uski existing settings check karein. Naye setup ke liye ye teen lines daalein aur `YOUR_PRIVATE_ADMIN_KEY` ki jagah apni lambi, private key likhein.
+`.env` isi folder mein save karein. Agar file pehle se hai, uski existing settings check karein. Public-safe [backend config example](esp32-iot-backend/.env.example) mein saari default settings di gayi hain. Naye setup ke liye neeche ki teen lines daalein aur `YOUR_PRIVATE_ADMIN_KEY` ki jagah apni lambi, private key likhein. `.env` ko kabhi Git mein commit na karein.
 
 ```dotenv
 HOST=0.0.0.0

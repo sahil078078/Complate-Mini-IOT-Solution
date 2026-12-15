@@ -6,7 +6,7 @@ Android phone se registered ESP32 devices monitor karne aur LED/fan commands bhe
 
 Flutter SDK aur Android toolchain chahiye. Project ka documented Flutter version **3.41.4** hai, `pubspec.yaml` mein Dart **^3.8.0** hai aur Android build Java **17** target karta hai. Phone mein USB debugging enable karein, USB cable lagayein aur phone par debugging prompt accept karein.
 
-Project root se PowerShell mein chalayein. `assets/secure.json` local ignored file hai aur Flutter ise bundle karta hai. Neeche ka command missing file mein empty JSON banata hai. Apni admin key app ki Settings mein bhar sakte hain.
+Project root se PowerShell mein chalayein. `assets/secure.json` local ignored file hai aur Flutter ise bundle karta hai. Public-safe [`secure.example.json`](assets/secure.example.json) mein blank key example diya hai; local setup ke liye isse `secure.json` ke naam se copy karein, ya neeche ka command chalayein. Apni admin key app ki Settings mein bhar sakte hain. Real admin key ko Git mein commit na karein.
 
 ```powershell
 cd .\Flutter_App_IOT_ESP32

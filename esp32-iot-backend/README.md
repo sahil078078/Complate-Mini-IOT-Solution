@@ -31,7 +31,7 @@ npm.cmd ci
 notepad .env
 ```
 
-Create or edit `.env` beside `server.js`. Use your own private value for `ADMIN_API_KEY`.
+Create or edit `.env` beside `server.js`; [`.env.example`](.env.example) lists all supported settings. Copy its contents and use your own private value for `ADMIN_API_KEY`. Keep `.env` out of Git.
 
 ```dotenv
 HOST=0.0.0.0
